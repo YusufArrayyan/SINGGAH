@@ -4,6 +4,8 @@
 
 Aplikasi ponsel dan web untuk mahasiswa yang ingin curhat kepada AI, dengan satu ukuran keberhasilan: berapa banyak pengguna bersinyal yang akhirnya bertemu manusia dalam 14 hari. Acuan lengkap ada di [PRD](PRD%20SINGGAH%20Pendamping%20Curhat%20Mahasiswa%20dengan%20Jembatan%20ke%20Manusia.md). Repositori ini berisi prototipe yang berfungsi untuk pilot satu kampus.
 
+Video penjelasan alur kerja dan integrasi (bersuara, 4 menit): [`docs/video/singgah-alur-kerja.mp4`](docs/video/singgah-alur-kerja.mp4).
+
 Rancangan antarmuka (ponsel, desktop, mode malam) ada di [`docs/mockup`](docs/mockup), panduan pengguna bergambar di [`docs/panduan-penggunaan-singgah.pdf`](docs/panduan-penggunaan-singgah.pdf), dan sistem desain di [`DESIGN.md`](DESIGN.md).
 
 ## Jalankan
