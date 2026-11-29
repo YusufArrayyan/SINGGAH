@@ -1,0 +1,31 @@
+# Render Blueprint untuk SINGGAH. Render membaca berkas ini bernama render.yaml di akar repo.
+# Deploy: Dashboard Render > New > Blueprint > pilih repo YusufArrayyan/SINGGAH.
+services:
+  - type: web
+    name: singgah
+    runtime: node
+    plan: starter            # disk persisten tidak tersedia di paket free
+    region: singapore
+    buildCommand: npm install --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: singgah-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: SINGGAH_KEY       # kunci enkripsi isi percakapan; dibuat otomatis, jangan diubah setelah ada data
+        generateValue: true
+      - key: STAFF_KEY         # kode akses ruang staf; lihat nilainya di Dashboard > Environment
+        generateValue: true
+      - key: SEED_DEMO         # ubah ke false untuk pilot sungguhan agar data contoh tidak muncul
+        value: "true"
+      - key: ANTHROPIC_API_KEY # opsional; kosong = balasan berbasis aturan
+        sync: false
+      - key: SINGGAH_MODEL
+        value: claude-haiku-5-5
